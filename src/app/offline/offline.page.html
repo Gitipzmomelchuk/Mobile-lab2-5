@@ -1,0 +1,17 @@
+<ion-header>
+  <ion-toolbar color="warning">
+    <ion-title>{{ 'OFFLINE.TITLE' | translate }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="offline-content" fullscreen>
+  <div class="offline-box">
+    <ion-icon name="cloud-offline-outline"></ion-icon>
+    <h1>{{ 'OFFLINE.HEADING' | translate }}</h1>
+    <p>{{ 'OFFLINE.TEXT' | translate }}</p>
+    <ion-button expand="block" (click)="retry()">
+      <ion-icon slot="start" name="refresh"></ion-icon>
+      {{ 'OFFLINE.RETRY' | translate }}
+    </ion-button>
+  </div>
+</ion-content>

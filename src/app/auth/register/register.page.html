@@ -1,0 +1,111 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/login"></ion-back-button>
+      <ion-button (click)="toggleLanguage()">
+        {{ languageService.currentLang === 'uk' ? ('LANG.EN' | translate) : ('LANG.UK' | translate) }}
+      </ion-button>
+    </ion-buttons>
+    <ion-title>{{ 'AUTH.REGISTER' | translate }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="auth-content" fullscreen>
+  <div class="auth-container">
+    <ion-icon name="person-add" class="auth-icon"></ion-icon>
+    <h1>{{ 'AUTH.NEW_ACCOUNT' | translate }}</h1>
+    <p class="subtitle">{{ 'AUTH.REGISTER_SUB' | translate }}</p>
+
+    <ion-card>
+      <ion-card-content>
+        <form (ngSubmit)="onSubmit()">
+          <ion-list lines="full">
+            <ion-item>
+              <ion-input
+                type="text"
+                [label]="'AUTH.NAME' | translate"
+                labelPlacement="stacked"
+                [(ngModel)]="displayName"
+                name="displayName"
+                autocomplete="name"
+                required
+              ></ion-input>
+            </ion-item>
+            <ion-item>
+              <ion-input
+                type="tel"
+                [label]="'AUTH.PHONE' | translate"
+                labelPlacement="stacked"
+                [(ngModel)]="phone"
+                name="phone"
+                autocomplete="tel"
+              ></ion-input>
+            </ion-item>
+            <ion-item>
+              <ion-input
+                type="date"
+                [label]="'AUTH.BIRTHDATE' | translate"
+                labelPlacement="stacked"
+                [(ngModel)]="birthDate"
+                name="birthDate"
+              ></ion-input>
+            </ion-item>
+            <ion-item>
+              <ion-input
+                type="email"
+                [label]="'AUTH.EMAIL' | translate"
+                labelPlacement="stacked"
+                placeholder="email"
+                [(ngModel)]="email"
+                name="email"
+                autocomplete="email"
+                required
+              ></ion-input>
+            </ion-item>
+            <ion-item>
+              <ion-input
+                type="password"
+                [label]="'AUTH.PASSWORD' | translate"
+                labelPlacement="stacked"
+                [(ngModel)]="password"
+                name="password"
+                autocomplete="new-password"
+                required
+              ></ion-input>
+            </ion-item>
+            <ion-item>
+              <ion-input
+                type="password"
+                [label]="'AUTH.CONFIRM_PASSWORD' | translate"
+                labelPlacement="stacked"
+                [(ngModel)]="confirmPassword"
+                name="confirmPassword"
+                autocomplete="new-password"
+                required
+              ></ion-input>
+            </ion-item>
+          </ion-list>
+
+          <ion-text color="danger" *ngIf="errorMessage">
+            <p class="error-text">{{ errorMessage }}</p>
+          </ion-text>
+
+          <ion-button
+            expand="block"
+            type="submit"
+            class="submit-btn"
+            [disabled]="isLoading"
+          >
+            <ion-spinner *ngIf="isLoading" name="crescent"></ion-spinner>
+            <span *ngIf="!isLoading">{{ 'AUTH.SIGN_UP' | translate }}</span>
+          </ion-button>
+        </form>
+      </ion-card-content>
+    </ion-card>
+
+    <p class="footer-link">
+      {{ 'AUTH.HAS_ACCOUNT' | translate }}
+      <a routerLink="/login">{{ 'AUTH.SIGN_IN' | translate }}</a>
+    </p>
+  </div>
+</ion-content>

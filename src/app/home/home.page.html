@@ -1,0 +1,273 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button (click)="toggleLanguage()">
+        {{ languageService.currentLang === 'uk' ? ('LANG.EN' | translate) : ('LANG.UK' | translate) }}
+      </ion-button>
+    </ion-buttons>
+    <ion-title>{{ 'APP.TITLE' | translate }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="openMap()">
+        <ion-icon slot="icon-only" name="map"></ion-icon>
+      </ion-button>
+      <ion-button id="user-menu-trigger" *ngIf="user$ | async as user">
+        <ion-icon slot="start" name="person-circle-outline"></ion-icon>
+        {{ getUserLabel(user) }}
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-popover trigger="user-menu-trigger" triggerAction="click" *ngIf="user$ | async as user">
+  <ng-template>
+    <ion-content class="user-popover">
+      <p class="user-email">{{ user.email }}</p>
+      <ion-button expand="block" fill="outline" color="danger" (click)="logout()">
+        <ion-icon slot="start" name="log-out-outline"></ion-icon>
+        {{ 'AUTH.LOGOUT' | translate }}
+      </ion-button>
+    </ion-content>
+  </ng-template>
+</ion-popover>
+
+<ion-content [fullscreen]="true" class="todo-content">
+  <ion-header collapse="condense">
+    <ion-toolbar color="primary">
+      <ion-title size="large">{{ 'APP.TITLE' | translate }}</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="todo-container">
+    <ng-container *ngIf="taskService.tasks$ | async"></ng-container>
+    <ion-card class="add-card">
+      <ion-card-header>
+        <ion-card-title>{{ 'HOME.NEW_TASK' | translate }}</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-item lines="full">
+          <ion-input
+            [label]="'HOME.TITLE' | translate"
+            labelPlacement="stacked"
+            [placeholder]="'HOME.TITLE_PLACEHOLDER' | translate"
+            [(ngModel)]="newTaskTitle"
+            (keyup.enter)="addTask()"
+          ></ion-input>
+        </ion-item>
+
+        <ion-item lines="full">
+          <ion-textarea
+            [label]="'HOME.DESCRIPTION' | translate"
+            labelPlacement="stacked"
+            [placeholder]="'HOME.DESCRIPTION_PLACEHOLDER' | translate"
+            [(ngModel)]="newTaskDescription"
+            [autoGrow]="true"
+            rows="2"
+          ></ion-textarea>
+        </ion-item>
+
+        <ion-item lines="full">
+          <ion-select
+            [label]="'HOME.CATEGORY' | translate"
+            labelPlacement="stacked"
+            [(ngModel)]="newCategory"
+          >
+            <ion-select-option *ngFor="let c of categories" [value]="c">
+              {{ categoryKey(c) | translate }}
+            </ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-item lines="full" button (click)="pickDueDate()">
+          <ion-icon slot="start" name="calendar-outline"></ion-icon>
+          <ion-label>
+            <h3>{{ 'HOME.DUE' | translate }}</h3>
+            <p>{{ dueDateLabel }}</p>
+          </ion-label>
+          <ion-button
+            *ngIf="newDueDate"
+            slot="end"
+            fill="clear"
+            (click)="clearDueDate(); $event.stopPropagation()"
+          >
+            <ion-icon name="close-circle"></ion-icon>
+          </ion-button>
+        </ion-item>
+
+        <ion-item lines="full">
+          <ion-icon slot="start" name="location-outline"></ion-icon>
+          <ion-label>
+            <h3>{{ 'HOME.LOCATION' | translate }}</h3>
+            <p>{{ locationLabel }}</p>
+          </ion-label>
+          <ion-button slot="end" fill="outline" (click)="addCurrentLocation()">
+            {{ 'HOME.LOCATION_ADD' | translate }}
+          </ion-button>
+          <ion-button
+            *ngIf="newLocation"
+            slot="end"
+            fill="clear"
+            (click)="clearLocation()"
+          >
+            <ion-icon name="close-circle"></ion-icon>
+          </ion-button>
+        </ion-item>
+
+        <div class="photo-actions">
+          <ion-button fill="outline" (click)="takePhoto()">
+            <ion-icon slot="start" name="camera"></ion-icon>
+            {{ 'HOME.CAMERA' | translate }}
+          </ion-button>
+          <ion-button fill="outline" (click)="pickPhotoFromGallery()">
+            <ion-icon slot="start" name="images"></ion-icon>
+            {{ 'HOME.GALLERY' | translate }}
+          </ion-button>
+        </div>
+
+        <div class="photo-preview" *ngIf="pendingPhoto">
+          <img [src]="pendingPhoto.previewUrl" alt="" />
+          <ion-button fill="clear" color="danger" (click)="removePendingPhoto()">
+            <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+          </ion-button>
+        </div>
+
+        <ion-button
+          expand="block"
+          class="submit-btn"
+          (click)="addTask()"
+          [disabled]="!newTaskTitle.trim() || isSaving"
+        >
+          <ion-spinner *ngIf="isSaving" name="crescent"></ion-spinner>
+          <span *ngIf="!isSaving">{{ 'HOME.ADD_TASK' | translate }}</span>
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-segment [value]="currentFilter" (ionChange)="onFilterChange($event)">
+      <ion-segment-button *ngFor="let f of filterKeys" [value]="f.value">
+        <ion-label>{{ f.key | translate }}</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+
+    <p class="stats" *ngIf="taskService.getAllTasks().length">
+      {{ 'HOME.ACTIVE_LEFT' | translate }}: <strong>{{ activeCount }}</strong>
+      <span *ngIf="completedCount">
+        · {{ 'HOME.DONE' | translate }}: {{ completedCount }}
+      </span>
+    </p>
+
+    <ion-list *ngIf="tasks.length; else emptyState" class="todo-list">
+      <ion-item-sliding *ngFor="let task of tasks; trackBy: trackById">
+        <ion-item [class.completed]="task.completed" lines="full">
+          <ion-checkbox
+            slot="start"
+            [checked]="task.completed"
+            (ionChange)="onCompletedToggle(task, $event)"
+          ></ion-checkbox>
+
+          <ion-label *ngIf="editingId !== task.id" (click)="startEdit(task)">
+            <ion-badge [style.background]="getCategoryColor(task.category)">
+              {{ categoryKey(task.category) | translate }}
+            </ion-badge>
+            <div class="task-row" *ngIf="task.photoUrl">
+              <img class="task-photo" [src]="task.photoUrl" alt="" />
+            </div>
+            <h2 [class.done]="task.completed">{{ task.title }}</h2>
+            <p *ngIf="task.description">{{ task.description }}</p>
+            <p>{{ 'HOME.CREATED' | translate }}: {{ formatDate(task.createdAt) }}</p>
+            <p *ngIf="task.dueDate" [class.overdue]="isOverdue(task)">
+              {{ 'HOME.DUE_LABEL' | translate }}: {{ formatDate(task.dueDate) }}
+            </p>
+            <p *ngIf="task.location?.label">
+              <ion-icon name="location-outline"></ion-icon>
+              {{ task.location?.label }}
+            </p>
+          </ion-label>
+
+          <div class="edit-fields" *ngIf="editingId === task.id">
+            <ion-input
+              [label]="'HOME.TITLE' | translate"
+              labelPlacement="stacked"
+              [(ngModel)]="editingTitle"
+              (keyup.enter)="saveEdit(task.id)"
+              (keyup.escape)="cancelEdit()"
+            ></ion-input>
+            <ion-input
+              [label]="'HOME.DESCRIPTION' | translate"
+              labelPlacement="stacked"
+              [(ngModel)]="editingDescription"
+              (keyup.enter)="saveEdit(task.id)"
+            ></ion-input>
+          </div>
+
+          <ion-buttons slot="end" *ngIf="editingId === task.id">
+            <ion-button fill="clear" color="success" (click)="saveEdit(task.id)">
+              <ion-icon name="checkmark"></ion-icon>
+            </ion-button>
+            <ion-button fill="clear" color="medium" (click)="cancelEdit()">
+              <ion-icon name="close"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+
+          <ion-button
+            *ngIf="editingId !== task.id"
+            slot="end"
+            fill="clear"
+            color="danger"
+            (click)="confirmRemoveTask(task)"
+          >
+            <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+          </ion-button>
+        </ion-item>
+
+        <ion-item-options side="end">
+          <ion-item-option color="danger" (click)="confirmRemoveTask(task)">
+            <ion-icon slot="icon-only" name="trash"></ion-icon>
+          </ion-item-option>
+        </ion-item-options>
+      </ion-item-sliding>
+    </ion-list>
+
+    <ng-template #emptyState>
+      <div class="empty-state">
+        <ion-icon name="checkbox-outline"></ion-icon>
+        <p *ngIf="currentFilter === 'all'">{{ 'HOME.EMPTY_ALL' | translate }}</p>
+        <p *ngIf="currentFilter === 'active'">{{ 'HOME.EMPTY_ACTIVE' | translate }}</p>
+        <p *ngIf="currentFilter === 'completed'">{{ 'HOME.EMPTY_DONE' | translate }}</p>
+      </div>
+    </ng-template>
+
+    <ion-button
+      *ngIf="completedCount > 0"
+      expand="block"
+      fill="outline"
+      color="medium"
+      class="clear-btn"
+      (click)="clearCompleted()"
+    >
+      {{ 'HOME.CLEAR_DONE' | translate }} ({{ completedCount }})
+    </ion-button>
+  </div>
+</ion-content>
+
+<ion-modal [isOpen]="dateModalOpen" (didDismiss)="dateModalOpen = false">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar>
+        <ion-buttons slot="start">
+          <ion-button (click)="dateModalOpen = false">{{ 'HOME.CANCEL' | translate }}</ion-button>
+        </ion-buttons>
+        <ion-title>{{ 'HOME.DUE' | translate }}</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="confirmDueDate()" strong="true">{{ 'HOME.DONE_BTN' | translate }}</ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content>
+      <ion-datetime
+        presentation="date-time"
+        [preferWheel]="true"
+        [(ngModel)]="draftDueDate"
+      ></ion-datetime>
+    </ion-content>
+  </ng-template>
+</ion-modal>

@@ -1,0 +1,72 @@
+.map-content {
+  --background: var(--ion-color-light);
+}
+
+.map-wrap {
+  position: relative;
+  height: 100%;
+  width: 100%;
+}
+
+google-map {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.map-error {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  color: var(--ion-color-medium);
+}
+
+.map-empty {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  text-align: center;
+  color: var(--ion-color-dark);
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 12px;
+  pointer-events: none;
+
+  ion-icon {
+    font-size: 64px;
+    margin-bottom: 16px;
+  }
+}
+
+.info-box {
+  min-width: 200px;
+  max-width: 280px;
+  padding: 4px;
+
+  h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+  }
+
+  p {
+    margin: 0 0 6px;
+    font-size: 13px;
+  }
+
+  .info-photo {
+    width: 100%;
+    max-height: 120px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-top: 8px;
+  }
+}

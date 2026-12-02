@@ -1,0 +1,85 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button (click)="goHome()">
+        <ion-icon slot="icon-only" name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>{{ 'MAP.TITLE' | translate }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="toggleNearby()">
+        {{ (nearbyOnly ? 'MAP.SHOW_ALL' : 'MAP.NEARBY') | translate }}
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="map-content">
+  <div class="map-error" *ngIf="mapError">
+    <p>{{ 'MAP.API_ERROR' | translate }}</p>
+    <ion-button (click)="goHome()">{{ 'MAP.BACK' | translate }}</ion-button>
+  </div>
+
+  <div class="map-wrap" *ngIf="mapReady && !mapError">
+    <google-map
+      height="100%"
+      width="100%"
+      [center]="center"
+      [zoom]="zoom"
+      [options]="{ mapTypeControl: true, streetViewControl: false }"
+    >
+      <map-marker
+        *ngIf="userPosition"
+        [position]="userPosition"
+        [title]="'MAP.YOU' | translate"
+      ></map-marker>
+
+      <map-marker
+        *ngFor="let task of tasks; trackBy: trackById"
+        #marker="mapMarker"
+        [position]="getMarkerPosition(task)"
+        [options]="getMarkerOptions(task)"
+        (mapClick)="openInfo(marker, task)"
+      ></map-marker>
+
+      <map-info-window>
+        <div class="info-box" *ngIf="selectedTask">
+          <h3>{{ selectedTask.title }}</h3>
+          <p *ngIf="selectedTask.description">
+            <strong>{{ 'MAP.DESCRIPTION' | translate }}:</strong>
+            {{ selectedTask.description }}
+          </p>
+          <p>
+            <strong>{{ 'MAP.CATEGORY' | translate }}:</strong>
+            {{ categoryKey(selectedTask.category) | translate }}
+          </p>
+          <p>
+            <strong>{{ 'MAP.CREATED' | translate }}:</strong>
+            {{ formatDate(selectedTask.createdAt) }}
+          </p>
+          <p *ngIf="selectedTask.dueDate">
+            <strong>{{ 'MAP.DUE' | translate }}:</strong>
+            {{ formatDate(selectedTask.dueDate) }}
+          </p>
+          <p>
+            {{
+              selectedTask.completed
+                ? ('MAP.STATUS_DONE' | translate)
+                : ('MAP.STATUS_ACTIVE' | translate)
+            }}
+          </p>
+          <img
+            *ngIf="selectedTask.photoUrl"
+            [src]="selectedTask.photoUrl"
+            alt=""
+            class="info-photo"
+          />
+        </div>
+      </map-info-window>
+    </google-map>
+    <div class="map-empty" *ngIf="!tasks.length">
+      <ion-icon name="location-outline"></ion-icon>
+      <p>{{ nearbyOnly ? ('MAP.NO_NEARBY' | translate) : ('MAP.NO_TASKS' | translate) }}</p>
+    </div>
+  </div>
+</ion-content>

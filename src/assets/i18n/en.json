@@ -1,0 +1,108 @@
+{
+  "APP": {
+    "TITLE": "ToDo List"
+  },
+  "LANG": {
+    "UK": "UK",
+    "EN": "EN"
+  },
+  "AUTH": {
+    "LOGIN": "Sign in",
+    "REGISTER": "Register",
+    "LOGIN_SUB": "Sign in to your account",
+    "REGISTER_SUB": "Create an account",
+    "NEW_ACCOUNT": "New account",
+    "EMAIL": "Email",
+    "PASSWORD": "Password",
+    "CONFIRM_PASSWORD": "Confirm password",
+    "NAME": "Name",
+    "NAME_OPTIONAL": "Name (optional)",
+    "PHONE": "Phone",
+    "BIRTHDATE": "Date of birth",
+    "FORGOT": "Forgot password?",
+    "RESET_SENT": "Password reset email sent.",
+    "SIGN_IN": "Sign in",
+    "SIGN_UP": "Sign up",
+    "NO_ACCOUNT": "No account?",
+    "HAS_ACCOUNT": "Already have an account?",
+    "LOGOUT": "Log out",
+    "USER": "User",
+    "ERRORS": {
+      "FILL_FIELDS": "Enter email and password.",
+      "FILL_ALL": "Fill in name, email and password.",
+      "PASSWORD_SHORT": "Password must be at least 6 characters.",
+      "PASSWORD_MISMATCH": "Passwords do not match.",
+      "NEED_EMAIL": "Enter your email first.",
+      "BIOMETRIC_CANCEL": "Biometrics cancelled. Sign in again."
+    }
+  },
+  "HOME": {
+    "NEW_TASK": "New task",
+    "TITLE": "Title",
+    "TITLE_PLACEHOLDER": "What needs to be done?",
+    "DESCRIPTION": "Description",
+    "DESCRIPTION_PLACEHOLDER": "Task details",
+    "DUE": "Due date (optional)",
+    "DUE_NOT_SET": "Not set",
+    "CATEGORY": "Category",
+    "LOCATION": "Location",
+    "LOCATION_NOT_SET": "Not added",
+    "LOCATION_ADD": "Use current location",
+    "LOCATION_CLEAR": "Remove",
+    "CAMERA": "Camera",
+    "GALLERY": "Gallery",
+    "ADD_TASK": "Add task",
+    "MAP": "Map",
+    "ACTIVE_LEFT": "Active left",
+    "DONE": "Done",
+    "CREATED": "Created",
+    "DUE_LABEL": "Due",
+    "CLEAR_DONE": "Clear completed",
+    "DELETE_TITLE": "Delete task?",
+    "DELETE_MSG": "will be deleted permanently.",
+    "DELETE": "Delete",
+    "CANCEL": "Cancel",
+    "DONE_BTN": "Done",
+    "SAVE_ERROR": "Could not save the task.",
+    "PHOTO_ERROR": "Task saved, but the photo was not uploaded. Enable Firebase Storage.",
+    "LOCATION_ERROR": "Could not read your location. Allow location access.",
+    "EMPTY_ALL": "List is empty. Add your first task.",
+    "EMPTY_ACTIVE": "No active tasks.",
+    "EMPTY_DONE": "No completed tasks."
+  },
+  "FILTERS": {
+    "ALL": "All",
+    "ACTIVE": "Active",
+    "COMPLETED": "Completed"
+  },
+  "CATEGORIES": {
+    "STUDY": "Study",
+    "WORK": "Work",
+    "HOME": "Home",
+    "OTHER": "Other"
+  },
+  "MAP": {
+    "TITLE": "Google Maps",
+    "TASKS_ON_MAP": "Tasks on map",
+    "NO_TASKS": "No tasks with location",
+    "BACK": "Back to list",
+    "STATUS_DONE": "Completed",
+    "STATUS_ACTIVE": "Active",
+    "CATEGORY": "Category",
+    "DUE": "Due",
+    "CREATED": "Created",
+    "API_ERROR": "Google Maps failed to load. Check the API key.",
+    "NEARBY": "Nearby (1 km)",
+    "SHOW_ALL": "All on map",
+    "NO_NEARBY": "No tasks within 1 km",
+    "LOCATION_ERROR": "Could not read the current location.",
+    "YOU": "You are here",
+    "DESCRIPTION": "Description"
+  },
+  "OFFLINE": {
+    "TITLE": "No internet",
+    "HEADING": "Offline",
+    "TEXT": "Internet connection is required.",
+    "RETRY": "Try again"
+  }
+}

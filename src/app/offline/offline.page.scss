@@ -1,0 +1,25 @@
+.offline-content {
+  --background: var(--ion-color-light);
+}
+
+.offline-box {
+  max-width: 360px;
+  margin: 0 auto;
+  padding: 48px 24px;
+  text-align: center;
+
+  ion-icon {
+    font-size: 72px;
+    color: var(--ion-color-warning);
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    margin: 0 0 8px;
+  }
+
+  p {
+    color: var(--ion-color-medium);
+    margin: 0 0 24px;
+  }
+}

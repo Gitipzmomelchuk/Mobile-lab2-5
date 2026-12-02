@@ -1,0 +1,142 @@
+.todo-content {
+  --background: var(--ion-color-light);
+}
+
+.todo-container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.add-card {
+  margin: 0 0 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.add-card ion-card-title {
+  font-size: 18px;
+}
+
+.photo-actions {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+  flex-wrap: wrap;
+
+  ion-button {
+    flex: 1;
+    min-width: 140px;
+  }
+}
+
+.photo-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+
+  img {
+    width: 96px;
+    height: 96px;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+}
+
+.submit-btn {
+  margin-top: 8px;
+}
+
+.task-photo {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+ion-label p.overdue {
+  color: var(--ion-color-danger);
+  font-weight: 600;
+}
+
+ion-badge {
+  margin-bottom: 6px;
+  font-size: 11px;
+}
+
+ion-segment {
+  margin-bottom: 12px;
+}
+
+.stats {
+  font-size: 14px;
+  color: var(--ion-color-medium-shade);
+  margin: 0 4px 12px;
+}
+
+.todo-list {
+  background: transparent;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+ion-item.completed ion-label h2 {
+  text-decoration: line-through;
+  color: var(--ion-color-medium);
+}
+
+ion-label h2.done {
+  text-decoration: line-through;
+  opacity: 0.65;
+}
+
+.edit-fields {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+ion-label h2 {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+ion-label p {
+  font-size: 12px;
+  color: var(--ion-color-medium);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--ion-color-medium);
+
+  ion-icon {
+    font-size: 64px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+  }
+
+  p {
+    margin: 0;
+    font-size: 16px;
+  }
+}
+
+.clear-btn {
+  margin-top: 16px;
+}
+
+.user-popover {
+  --padding: 16px;
+
+  .user-email {
+    margin: 0 0 12px;
+    font-size: 14px;
+    color: var(--ion-color-medium);
+    word-break: break-all;
+  }
+}

@@ -1,0 +1,83 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button (click)="toggleLanguage()">
+        {{ languageService.currentLang === 'uk' ? ('LANG.EN' | translate) : ('LANG.UK' | translate) }}
+      </ion-button>
+    </ion-buttons>
+    <ion-title>{{ 'AUTH.LOGIN' | translate }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="auth-content" fullscreen>
+  <div class="auth-container">
+    <ion-icon name="lock-closed" class="auth-icon"></ion-icon>
+    <h1>{{ 'APP.TITLE' | translate }}</h1>
+    <p class="subtitle">{{ 'AUTH.LOGIN_SUB' | translate }}</p>
+
+    <ion-card>
+      <ion-card-content>
+        <form (ngSubmit)="onSubmit()">
+          <ion-list lines="full">
+            <ion-item>
+              <ion-input
+                type="email"
+                [label]="'AUTH.EMAIL' | translate"
+                labelPlacement="stacked"
+                placeholder="email"
+                [(ngModel)]="email"
+                name="email"
+                autocomplete="email"
+                required
+              ></ion-input>
+            </ion-item>
+            <ion-item>
+              <ion-input
+                type="password"
+                [label]="'AUTH.PASSWORD' | translate"
+                labelPlacement="stacked"
+                placeholder="••••••••"
+                [(ngModel)]="password"
+                name="password"
+                autocomplete="current-password"
+                required
+              ></ion-input>
+            </ion-item>
+          </ion-list>
+
+          <ion-text color="danger" *ngIf="errorMessage">
+            <p class="error-text">{{ errorMessage }}</p>
+          </ion-text>
+          <ion-text color="success" *ngIf="infoMessage">
+            <p class="error-text">{{ infoMessage }}</p>
+          </ion-text>
+
+          <ion-button
+            expand="block"
+            type="submit"
+            class="submit-btn"
+            [disabled]="isLoading"
+          >
+            <ion-spinner *ngIf="isLoading" name="crescent"></ion-spinner>
+            <span *ngIf="!isLoading">{{ 'AUTH.SIGN_IN' | translate }}</span>
+          </ion-button>
+
+          <ion-button
+            expand="block"
+            fill="clear"
+            type="button"
+            (click)="forgotPassword()"
+            [disabled]="isLoading"
+          >
+            {{ 'AUTH.FORGOT' | translate }}
+          </ion-button>
+        </form>
+      </ion-card-content>
+    </ion-card>
+
+    <p class="footer-link">
+      {{ 'AUTH.NO_ACCOUNT' | translate }}
+      <a routerLink="/register">{{ 'AUTH.SIGN_UP' | translate }}</a>
+    </p>
+  </div>
+</ion-content>
